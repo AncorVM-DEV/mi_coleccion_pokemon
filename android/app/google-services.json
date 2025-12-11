@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "672482051758",
+    "project_id": "mi-coleccion-pgl",
+    "storage_bucket": "mi-coleccion-pgl.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:672482051758:android:15eb41b073d93dc93acf3f",
+        "android_client_info": {
+          "package_name": "com.example.mi_coleccion_pokemon"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPQoOjbVwIGKwOOS0FpOIK8UVyhamI4sg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
