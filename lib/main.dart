@@ -1,31 +1,28 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'firebase_options.dart'; // Este archivo se creó solo con el configure
+import 'package:provider/provider.dart';
+import 'providers/pokemon_provider.dart'; // Ahora sí encontrará este archivo
 import 'screens/home_screen.dart';
 
-void main() async {
-  // Aseguramos que el motor gráfico esté listo antes de llamar a código nativo
-  WidgetsFlutterBinding.ensureInitialized();
-
-  // Iniciamos Firebase con la configuración que elegiste (Windows/Android/Web)
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
-  runApp(const MainApp());
+void main() {
+  runApp(const MyApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Colección Pokémon',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFE3350D)),
-        useMaterial3: true,
+    return MultiProvider(
+      providers: [
+        // Aquí iniciamos la lógica de la app
+        ChangeNotifierProvider(create: (_) => PokemonProvider()),
+      ],
+      child: MaterialApp(
+        title: 'Pokemon Cards App',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(primarySwatch: Colors.red, useMaterial3: true),
+        home: const HomeScreen(),
       ),
-      home: const HomeScreen(),
     );
   }
 }

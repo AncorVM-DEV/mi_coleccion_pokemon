@@ -3,6 +3,7 @@ class PokemonCard {
   String name;
   String expansion;
   String rarity;
+  String? imageUrl; // <--- ESTO ES LO QUE TE FALTA
   bool isWishlist;
 
   PokemonCard({
@@ -10,28 +11,29 @@ class PokemonCard {
     required this.name,
     required this.expansion,
     required this.rarity,
+    this.imageUrl,
     this.isWishlist = false,
   });
 
-  //Convertir Carta -> Mapa (para guardar como JSON)
   Map<String, dynamic> toJson() {
     return {
       'id': id,
       'name': name,
       'expansion': expansion,
       'rarity': rarity,
+      'imageUrl': imageUrl,
       'isWishlist': isWishlist,
     };
   }
 
-  //Convertir Mapa -> Carta (para leer del disco)
   factory PokemonCard.fromJson(Map<String, dynamic> json) {
     return PokemonCard(
       id: json['id'],
       name: json['name'],
       expansion: json['expansion'],
       rarity: json['rarity'],
-      isWishlist: json['isWishlist'],
+      imageUrl: json['imageUrl'],
+      isWishlist: json['isWishlist'] ?? false,
     );
   }
 }
